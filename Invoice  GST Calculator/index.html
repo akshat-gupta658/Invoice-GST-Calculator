@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInvoice - Professional GST & Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Invoice / GST Calculator</h1>
+            <p>Calculate GST and generate clean corporate invoice breakdowns instantly!</p>
+        </header>
+
+        <div class="calculator-grid">
+            <!-- Input Form Section -->
+            <div class="input-section">
+                <h3>Invoice Settings</h3>
+                
+                <!-- NEW: Invoice Meta Details -->
+                <div class="input-row-twin">
+                    <div class="input-group">
+                        <label for="invoice-num">Invoice Number</label>
+                        <input type="text" id="invoice-num" placeholder="e.g. INV-2026-001" value="INV-2026-001">
+                    </div>
+                    <div class="input-group">
+                        <label for="invoice-date">Invoice Date</label>
+                        <input type="date" id="invoice-date">
+                    </div>
+                </div>
+
+                <div class="input-row-twin">
+                    <div class="input-group">
+                        <label for="company-name">Billed From (Your Company)</label>
+                        <input type="text" id="company-name" placeholder="Your Business Name" value="My Studio Co.">
+                    </div>
+                    <div class="input-group">
+                        <label for="client-name">Billed To (Client Name)</label>
+                        <input type="text" id="client-name" placeholder="Client Business Name" value="Acme Corporation">
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <h3>Financial Details</h3>
+                <div class="input-group">
+                    <label for="amount">Base Amount (₹)</label>
+                    <input type="number" id="amount" placeholder="e.g. 10000" value="1000">
+                </div>
+
+                <div class="input-group">
+                    <label for="gst-rate">GST Rate (%)</label>
+                    <select id="gst-rate">
+                        <option value="0">0% (Exempted Items / Zero Rated)</option>
+                        <option value="5">5% (Essential Items)</option>
+                        <option value="12">12% (Standard)</option>
+                        <option value="18" selected>18% (Services/IT/Default)</option>
+                        <option value="28">28% (Luxury)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="gstin">Client GSTIN (Optional)</label>
+                    <input type="text" id="gstin" placeholder="e.g. 07AAAAA1111A1Z1" maxlength="15" style="text-transform: uppercase;">
+                </div>
+
+                <div class="input-group">
+                    <label>GST Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gst-type" value="exclusive" checked>
+                            GST Exclusive (Add to amount)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gst-type" value="inclusive">
+                            GST Inclusive (Already in amount)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Corporate Invoice Slip Section -->
+            <div class="output-section">
+                <h3>Live Invoice Preview</h3>
+                
+                <div class="receipt">
+                    <!-- Invoice Header Slip -->
+                    <div class="invoice-slip-header">
+                        <div>
+                            <h4 id="res-comp-name">MY STUDIO CO.</h4>
+                            <p class="slip-meta">TAX INVOICE</p>
+                        </div>
+                        <div class="text-right">
+                            <p><strong>No:</strong> <span id="res-inv-num">INV-2026-001</span></p>
+                            <p><strong>Date:</strong> <span id="res-inv-date">--/--/----</span></p>
+                        </div>
+                    </div>
+
+                    <div class="invoice-bill-to">
+                        <p class="slip-label">BILLED TO:</p>
+                        <p class="slip-client-title" id="res-client-name">Acme Corporation</p>
+                        <!-- Dynamic GSTIN Row inside receipt -->
+                        <div id="gstin-row" style="display: none; margin-top: 4px;">
+                            <p><strong>GSTIN:</strong> <span id="res-gstin" style="letter-spacing: 0.05em; color: var(--accent);"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="slip-divider"></div>
+
+                    <!-- Financial Breakdown Table View -->
+                    <div class="receipt-row">
+                        <span>Subtotal (Base Amount):</span>
+                        <span id="res-base">₹1,000.00</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>CGST (Central Tax):</span>
+                        <span id="res-cgst">₹90.00</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>SGST (State Tax):</span>
+                        <span id="res-sgst">₹90.00</span>
+                    </div>
+                    
+                    <div class="receipt-row total-row">
+                        <span>Grand Total:</span>
+                        <span id="res-total">₹1,180.00</span>
+                   
+<div class="action-buttons">
+    <button class="btn-download" onclick="window.print()">📥 Download Invoice PDF</button>
+    <button class="btn-print" onclick="window.print()">🖨️ Print Invoice</button>
+</div>
+            </div>
+        </div>
+
+        <!-- Mandatory Company Button & Info -->
+        <footer>
+            <a href="https://digitalheroesco.com" target="_blank" class="dh-btn">Built for Digital Heroes</a>
+            <div class="developer-info">
+                <p>Developed by: <strong>Akshat Gupta</strong></p>
+                <p>Email: <strong>akshatgupta658@gmail.com</strong></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #0f172a;       
+    --accent: #2563eb;        
+    --accent-hover: #1d4ed8;
+    --bg: #f8fafc;            
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    background: var(--card-bg);
+    max-width: 1020px;
+    width: 100%;
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 45px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-row-twin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border);
+    margin: 25px 0;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+input[type="number"], select, input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background: #ffffff;
+}
+
+.radio-label:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(37, 99, 235, 0.02);
+}
+
+/* Corporate Receipt Slip Design */
+.receipt {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.receipt::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--primary);
+    border-radius: 20px 20px 0 0;
+}
+
+.invoice-slip-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.invoice-slip-header h4 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.slip-meta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+}
+
+.text-right {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.invoice-bill-to {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 0.85rem;
+}
+
+.slip-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.slip-client-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.slip-divider {
+    border-top: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    color: #475569;
+}
+
+.total-row {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px dashed #cbd5e1;
+    font-size: 1.25rem;
+}
+
+.total-row span:last-child {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.print-btn {
+    width: 100%;
+    margin-top: 25px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.print-btn:hover {
+    background: #e2e8f0;
+}
+
+footer {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+/* MANDATORY BUTTON STYLE - Premium Highlighted Version */
+.dh-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); /* Elegant Gradient */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25); /* Premium Blue Glow */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dh-btn:hover {
+    background: linear-gradient(135deg, #1e293b 0%, #1d4ed8 100%);
+    transform: translateY(-3px) scale(1.03); /* Slight lift and pop */
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4); /* Stronger glow on hover */
+}
+
+/* Developer Info - Highlighted Professional Badge */
+.developer-info {
+    margin-top: 25px;
+    display: inline-block;
+    background: #f1f5f9; /* Soft Slate Grey Background */
+    padding: 12px 24px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.developer-info strong {
+    color: var(--primary); /* Makes your name & email stand out in deep color */
+    font-weight: 600;
+}
+
+/* Action Buttons Container */
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Base style for both buttons */
+.action-buttons button {
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Download Button (Blue) */
+.btn-download {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.btn-download:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* Print Button (Light Grey) */
+.btn-print {
+    background: #f1f5f9;
+    color: var(--primary);
+    border: 1px solid #cbd5e1 !important;
+}
+
+.btn-print:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+/* 🖨️ PRINT / DOWNLOAD MEDIA QUERY (यह सिर्फ प्रिंट/PDF में दिखेगा) */
+@media print {
+    body { 
+        background: #ffffff !important; 
+        padding: 0 !important; 
+        margin: 0 !important;
+    }
+    
+    .container { 
+        box-shadow: none !important; 
+        border: none !important; 
+        padding: 0 !important; 
+        max-width: 100% !important;
+    }
+    
+    /* इनपुट सेक्शन, हेडर, फुटर और दोनों बटन्स को छुपाएं */
+    .input-section, 
+    header, 
+    footer, 
+    .action-buttons, 
+    h3 { 
+        display: none !important; 
+    }
+    
+    .calculator-grid { 
+        grid-template-columns: 1fr !important; 
+    }
+    
+    .receipt { 
+        border: none !important; 
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+    
+    .receipt::before { 
+        display: none !important; 
+    }
+}
